@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@pradeep.com",
+      "password": "$2b$10$KJr8sKLVIfUxKmAtzXU9q./4Yi6MgV.pkyAcjZ7nU6AISWxTOid6i",
+      "refreshToken": null,
+      "isAdmin": true
+    }
+  ],
+
+  "resume": {
+    "name": "Pradeep Devulapalli",
+    "title": "Full Stack Developer",
+    "about": "",
+    "skills": [
+      { "name": "Fastify", "level": 90 },
+      { "name": "GitHub CLI", "level": 80 },
+      { "name": "Ansible", "level": 70 },
+      { "name": "Figma", "level": 75 }
+    ],
+    "projects": [],
+    "experience": []
+  },
+
+  "analytics": {
+    "publicViews": 0
+  }
+}
+

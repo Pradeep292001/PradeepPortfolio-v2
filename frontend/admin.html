@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Panel — PradeepPortfolio v2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="nav">
+    <h2>Admin Panel</h2>
+    <button class="btn logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="container">
+
+    <h1>Welcome, Admin 👑</h1>
+    <p>Manage your portfolio system, analytics, and user configuration.</p>
+
+    <hr><br>
+
+    <!-- ANALYTICS -->
+    <h2>📊 Analytics</h2>
+    <p>Public Profile Views: <strong id="views">Loading…</strong></p>
+    <br>
+
+    <!-- USER SESSION -->
+    <h2>👤 Session Information</h2>
+    <div class="project-card">
+      <p><strong>User ID:</strong> <span id="adminUserId"></span></p>
+      <p><strong>Access Token Expires:</strong> Auto-handled by refresh</p>
+    </div>
+
+    <br><hr><br>
+
+    <!-- RESUME QUICK TOOLS -->
+    <h2>📝 Quick Resume Tools</h2>
+
+    <button class="btn" onclick="goDashboard()">Open Dashboard Editor</button>
+    <button class="btn" onclick="downloadPublicJSON()">Download Public Resume JSON</button>
+
+    <br><br><hr><br>
+
+    <!-- FUTURE FEATURES -->
+    <h2>⚙️ Future Admin Features (Coming Soon)</h2>
+    <ul>
+      <li>User management</li>
+      <li>Activity logs</li>
+      <li>Admin audit trail</li>
+      <li>Change login email/password</li>
+    </ul>
+
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    // Load Basic Admin Info
+    document.getElementById("adminUserId").textContent = localStorage.getItem("userId");
+
+    async function loadAdminData() {
+      try {
+        const data = await authFetch(API + "/api/analytics");
+        document.getElementById("views").textContent = data.publicViews;
+      } catch (e) {
+        document.getElementById("views").textContent = "Error loading data";
+      }
+    }
+
+    loadAdminData();
+
+    function goDashboard() {
+      window.location = "dashboard.html";
+    }
+
+    async function downloadPublicJSON() {
+      const a = document.createElement("a");
+      const res = await fetch(API + "/api/resume/public");
+      const data = await res.json();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      a.href = URL.createObjectURL(blob);
+      a.download = "public_resume.json";
+      a.click();
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+/* GLOBAL THEME */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0d1117;
+  color: white;
+}
+
+a {
+  color: #58a6ff;
+  text-decoration: none;
+}
+
+.container {
+  width: 85%;
+  margin: auto;
+  padding: 20px 0;
+}
+
+/* HERO SECTION */
+.hero {
+  background: #111;
+  padding: 70px 0;
+  text-align: center;
+  border-bottom: 1px solid #30363d;
+}
+
+.hero .lead {
+  color: #c9d1d9;
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.hero-cta {
+  margin-top: 25px;
+}
+
+.btn {
+  padding: 12px 18px;
+  background: #238636;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+.btn:hover {
+  background: #2ea043;
+}
+
+.btn-delete {
+  background: red;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background: #cc0000;
+}
+
+/* LOGIN PAGE */
+.login-container {
+  width: 350px;
+  margin: 120px auto;
+  padding: 25px;
+  background: #161b22;
+  border-radius: 10px;
+  border: 1px solid #30363d;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  background: #0d1117;
+  color: white;
+  border: 1px solid #30363d;
+}
+
+input:focus, textarea:focus {
+  border-color: #58a6ff;
+}
+
+/* RESUME PUBLIC VIEW */
+.resume-container {
+  width: 70%;
+  margin: 40px auto;
+  padding: 20px;
+  background: #161b22;
+  border-radius: 10px;
+  border: 1px solid #30363d;
+}
+
+.resume-container h1 {
+  margin-bottom: 10px;
+}
+
+.resume-container h2 {
+  margin-top: 25px;
+}
+
+/* SKILL CHIPS */
+.skill-chip {
+  display: inline-block;
+  background: #21262d;
+  padding: 10px 15px;
+  border-radius: 20px;
+  margin: 5px;
+  border: 1px solid #30363d;
+}
+
+/* PROJECT CARDS */
+.project-card {
+  background: #21262d;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 10px 0;
+  border: 1px solid #30363d;
+}
+
+/* CONTACT FORM */
+.contact-box {
+  background: #21262d;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 15px;
+  border: 1px solid #30363d;
+}
+
+/* DASHBOARD */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  background: #111;
+  padding: 15px 20px;
+  border-bottom: 1px solid #30363d;
+}
+
+.input-box, .input-small {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  color: white;
+}
+
+.item-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.input-small {
+  width: 45%;
+}
+
+.save-btn {
+  margin-top: 20px;
+  background: #1f6feb;
+}
+
+.save-btn:hover {
+  background: #3b82f6;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  border-top: 1px solid #30363d;
+}
+
+.error {
+  color: red;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .resume-container {
+    width: 95%;
+  }
+  .container {
+    width: 92%;
+  }
+  .login-container {
+    width: 90%;
+  }
+}

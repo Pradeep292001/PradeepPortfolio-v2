@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard – PradeepPortfolio v2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-dark">
+
+  <div class="nav">
+    <h2>Dashboard</h2>
+    <button class="btn logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="container">
+
+    <h1 id="name">Loading...</h1>
+    <h3 id="title"></h3>
+
+    <h2>About</h2>
+    <textarea id="about" class="input-box"></textarea>
+
+    <h2>Skills</h2>
+    <div id="skills"></div>
+
+    <button class="btn" onclick="addSkill()">+ Add Skill</button>
+
+    <h2>Projects</h2>
+    <div id="projects"></div>
+
+    <button class="btn" onclick="addProject()">+ Add Project</button>
+
+    <h2>Experience</h2>
+    <div id="experience"></div>
+
+    <button class="btn" onclick="addExperience()">+ Add Experience</button>
+
+    <button class="btn save-btn" onclick="saveResume()">Save Resume</button>
+
+    <h2>Analytics</h2>
+    <p>Total Public Views: <span id="views">0</span></p>
+
+    <button class="btn" onclick="downloadPDF()">Download PDF</button>
+
+  </div>
+
+  <script>
+    const API = "http://localhost:4000";
+
+    function getToken() {
+      return localStorage.getItem("accessToken");
+    }
+
+    function getRefresh() {
+      return localStorage.getItem("refreshToken");
+    }
+
+    function getUserId() {
+      return localStorage.getItem("userId");
+    }
+
+    async function authFetch(url, options = {}) {
+      let token = getToken();
+
+      if (!options.headers) options.headers = {};
+      options.headers["Authorization"] = "Bearer " + token;
+
+      let res = await fetch(url, options);
+      if (res.status === 401) {
+        const refreshRes = await fetch(API + "/api/refresh", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: getUserId(),
+            refreshToken: getRefresh()
+          })
+        });
+
+        const refreshData = await refreshRes.json();
+        if (refreshData.accessToken) {
+          localStorage.setItem("accessToken", refreshData.accessToken);
+          options.headers["Authorization"] = "Bearer " + refreshData.accessToken;
+          res = await fetch(url, options);
+        }
+      }
+
+      return res.json();
+    }
+
+    async function loadResume() {
+      const data = await authFetch(API + "/api/resume");
+
+      document.getElementById("name").textContent = data.name;
+      document.getElementById("title").textContent = data.title;
+      document.getElementById("about").value = data.about || "";
+
+      const skills = document.getElementById("skills");
+      skills.innerHTML = "";
+      data.skills.forEach((s, index) => {
+        skills.innerHTML += `
+          <div class="item-box">
+            <input value="${s.name}" id="skillName${index}" class="input-small">
+            <input value="${s.level}" id="skillLevel${index}" class="input-small">
+            <button class="btn-delete" onclick="deleteSkill(${index})">X</button>
+          </div>
+        `;
+      });
+
+      const projects = document.getElementById("projects");
+      projects.innerHTML = "";
+      data.projects.forEach((p, index) => {
+        projects.innerHTML += `
+          <div class="item-box">
+            <input value="${p.title}" id="projTitle${index}" class="input-small">
+            <button class="btn-delete" onclick="deleteProject(${index})">X</button>
+          </div>
+        `;
+      });
+
+      const exp = document.getElementById("experience");
+      exp.innerHTML = "";
+      data.experience.forEach((e, index) => {
+        exp.innerHTML += `
+          <div class="item-box">
+            <input value="${e}" id="exp${index}" class="input-small">
+            <button class="btn-delete" onclick="deleteExperience(${index})">X</button>
+          </div>
+        `;
+      });
+    }
+
+    function addSkill() {
+      const skills = document.getElementById("skills");
+      skills.innerHTML += `
+        <div class="item-box">
+          <input placeholder="Skill" class="input-small">
+          <input placeholder="Level" class="input-small">
+        </div>
+      `;
+    }
+
+    function addProject() {
+      const p = document.getElementById("projects");
+      p.innerHTML += `
+        <div class="item-box">
+          <input placeholder="Project title" class="input-small">
+        </div>
+      `;
+    }
+
+    function addExperience() {
+      const e = document.getElementById("experience");
+      e.innerHTML += `
+        <div class="item-box">
+          <input placeholder="Experience details" class="input-small">
+        </div>
+      `;
+    }
+
+    function deleteSkill(i) {
+      document.getElementById("skillName" + i).parentNode.remove();
+    }
+
+    function deleteProject(i) {
+      document.getElementById("projTitle" + i).parentNode.remove();
+    }
+
+    function deleteExperience(i) {
+      document.getElementById("exp" + i).parentNode.remove();
+    }
+
+    async function saveResume() {
+      const name = document.getElementById("name").textContent;
+      const title = document.getElementById("title").textContent;
+      const about = document.getElementById("about").value;
+
+      // Collect items
+      const skillBoxes = document.querySelectorAll("#skills .item-box");
+      const skills = [...skillBoxes].map(b => {
+        const inputs = b.querySelectorAll("input");
+        return { name: inputs[0].value, level: inputs[1].value };
+      });
+
+      const projBoxes = document.querySelectorAll("#projects .item-box");
+      const projects = [...projBoxes].map(b => {
+        const inputs = b.querySelectorAll("input");
+        return { title: inputs[0].value };
+      });
+
+      const expBoxes = document.querySelectorAll("#experience .item-box");
+      const experience = [...expBoxes].map(b => {
+        const inputs = b.querySelectorAll("input");
+        return inputs[0].value;
+      });
+
+      await authFetch(API + "/api/resume", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, title, about, skills, projects, experience })
+      });
+
+      alert("Resume saved!");
+    }
+
+    async function loadAnalytics() {
+      const data = await authFetch(API + "/api/analytics");
+      document.getElementById("views").textContent = data.publicViews;
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+
+    function downloadPDF() {
+      alert("PDF download feature coming soon!");
+    }
+
+    loadResume();
+    loadAnalytics();
+  </script>
+
+</body>
+</html>
+
+
